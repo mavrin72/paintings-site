@@ -1,192 +1,108 @@
 /* ============================================================
    ВСІ ДАНІ САЙТУ — редагуйте тільки цей файл.
-   Поле, яке не потрібне, можна видалити або залишити порожнім "" —
-   тоді воно просто не показується.
+   Порожнє поле ("") на сайті просто не показується.
    ============================================================ */
 
 window.SITE = {
-  name: "vitaly svishch",
-  // Картина на головній (на весь екран). Краще горизонтальне фото, від 2000 px по ширині.
-  homeImage: "assets/works/black-hole-hand.jpg",
-  homeCaption: "Віталій Свищ — український художник, Львів",
+  name: "Віталій Свищ",
+  role: "Сучасний український художник",
+  city: "Львів, Україна",
+  heroImage: "assets/works/black-hole-hand.jpg", // картина, з якої складається мозаїка на першому екрані
+  heroFocusY: 0.35,                               // яку частину картини показувати по вертикалі (0 — верх, 1 — низ)
+  portrait: "assets/works/portrait.jpg",
+  manifesto: "Живопис — не відповідь, а інструмент мислення",
 
-  // Контакти: порожні рядки не показуються.
   contacts: {
     instagram: "https://instagram.com/assa_kussaartist",
-    telegram: "",            // напр. "https://t.me/username"
-    whatsapp: "",            // напр. "https://wa.me/380XXXXXXXXX"
-    email: "",               // напр. "name@gmail.com"
+    instagramHandle: "@assa_kussaartist",
+    telegram: "",   // напр. "https://t.me/username"
+    email: "",      // напр. "name@gmail.com"
   },
-  // Куди веде кнопка «Запитати» біля картини
-  enquireLink: "https://ig.me/m/assa_kussaartist",
+  enquireLink: "https://ig.me/m/assa_kussaartist", // кнопка «Запитати про роботу»
 };
 
-/* Роботи. Порядок у списку = порядок на сайті.
-   status: "available" (є в наявності), "sold" (продано), "" (не показувати)
-   TODO: назви, розміри, роки й ціни — уточнити у Віталія. */
-window.WORKS = [
+/* Серії робіт. Кожна серія має свої кольори: сторінка «перефарбовується»,
+   коли гортаєш до неї.
+   status: "available" | "sold" | ""
+   TODO: назви, розміри, роки, ціни — уточнити у Віталія (зараз робочі). */
+window.SERIES = [
   {
-    image: "assets/works/black-hole-hand.jpg",
-    title: "Чорна діра",
-    series: "Синя серія",
-    text: "Спроба зафіксувати чорну діру на полотні: прозора тканина, рука, що тягнеться до порожнечі.",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
+    id: "blue",
+    title: "Синя серія",
+    kicker: "Космос · покрови · порожнеча",
+    text: "Прозорі покрови, чорна діра, зоряні блоки ультрамарину. Про межу між видимим і тим, що за ним приховано.",
+    theme: { bg: "#0c1c6b", fg: "#f1f4ff", accent: "#9db8ff" },
+    stars: true,
+    works: [
+      { image: "assets/works/black-hole-hand.jpg", title: "Чорна діра", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available",
+        text: "Спроба зафіксувати чорну діру на полотні: прозора тканина і рука, що тягнеться до порожнечі." },
+      { image: "assets/works/skeleton-rose.jpg", title: "Троянда", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available", text: "" },
+      { image: "assets/works/ghost-back.jpg", title: "Під покровом", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available", text: "" },
+      { image: "assets/works/ghost-standing.jpg", title: "Постать", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available", text: "" },
+      { image: "assets/works/ghost-kneeling.jpg", title: "Молитва", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available", text: "" },
+    ],
   },
   {
-    image: "assets/works/skeleton-rose.jpg",
-    title: "Троянда",
-    series: "Синя серія",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
+    id: "garden",
+    title: "Геометрія саду",
+    kicker: "Люди · природа · площини",
+    text: "Тіла й рослини, складені з геометричних площин і м’яких градієнтів. Сад як простір, де людина і природа говорять однією мовою.",
+    theme: { bg: "#e4e9dc", fg: "#18210f", accent: "#7b5bb8" },
+    works: [
+      { image: "assets/works/garden-legs.jpg", title: "Прогулянка", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/purple-trees.jpg", title: "Дерева", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/walking-legs.jpg", title: "Крок", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/pink-garden.jpg", title: "Рожевий сад", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/skirt-legs.jpg", title: "Двоє", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/flowers-feet.jpg", title: "Квіти", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+    ],
   },
   {
-    image: "assets/works/ghost-back.jpg",
-    title: "Під покровом",
-    series: "Синя серія",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/ghost-standing.jpg",
-    title: "Постать",
-    series: "Синя серія",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/ghost-kneeling.jpg",
-    title: "Молитва",
-    series: "Синя серія",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/pastel-figure.jpg",
-    title: "А що, якщо?",
-    series: "Персональна виставка «А що, якщо?»",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "2026",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/red-sky.jpg",
-    title: "Вибух",
-    series: "",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/yellow-dots.jpg",
-    title: "Жовтий шум",
-    series: "",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/black-stream.jpg",
-    title: "Потік",
-    series: "",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/garden-legs.jpg",
-    title: "Прогулянка",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/walking-legs.jpg",
-    title: "Крок",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/skirt-legs.jpg",
-    title: "Двоє",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/flowers-feet.jpg",
-    title: "Квіти",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/purple-trees.jpg",
-    title: "Дерева",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/pink-garden.jpg",
-    title: "Рожевий сад",
-    series: "Геометрія саду",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
-  },
-  {
-    image: "assets/works/carpathian-cutout.jpg",
+    id: "carpathians",
     title: "Дорога в Карпати",
-    series: "Дорога в Карпати",
-    text: "Рельєфна робота: вирізані з дерева шари гір, лісу й води.",
-    size: "", medium: "акрил, дерево", year: "",
-    price: "", status: "available",
+    kicker: "Гори · ліс · рельєф",
+    text: "Рельєфні роботи з вирізаного дерева: шари гір, лісу й води, зібрані в об’ємні пейзажі.",
+    theme: { bg: "#27245a", fg: "#efeaff", accent: "#c3b3ff" },
+    works: [
+      { image: "assets/works/carpathian-cutout.jpg", title: "Дорога в Карпати", medium: "акрил, дерево", size: "", year: "", price: "", status: "available",
+        text: "Рельєфна робота: вирізані шари гір, лісу й води." },
+      { image: "assets/works/oil-pump.jpg", title: "Качалка", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+    ],
   },
   {
-    image: "assets/works/oil-pump.jpg",
-    title: "Качалка",
-    series: "Дорога в Карпати",
-    text: "",
-    size: "", medium: "акрил, полотно", year: "",
-    price: "", status: "available",
+    id: "other",
+    title: "Поза серіями",
+    kicker: "Окремі роботи",
+    text: "Роботи, що стоять окремо: вибухи кольору, шум, потоки.",
+    theme: { bg: "#f1ece3", fg: "#1a1410", accent: "#d8452b" },
+    works: [
+      { image: "assets/works/pastel-figure.jpg", title: "А що, якщо?", medium: "акрил, полотно", size: "", year: "2026", price: "", status: "available", text: "" },
+      { image: "assets/works/red-sky.jpg", title: "Вибух", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/yellow-dots.jpg", title: "Жовтий шум", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/black-stream.jpg", title: "Потік", medium: "акрил, полотно", size: "", year: "", price: "", status: "available", text: "" },
+    ],
   },
 ];
 
-/* Виставки — від найновішої до найстарішої. TODO: уточнити роки. */
+/* Виставки — від найновішої. image — картинка, що з’являється при наведенні.
+   TODO: уточнити роки. */
 window.EXHIBITIONS = [
-  {
-    date: "15.08 — 28.08.2026",
-    title: "А що, якщо?",
-    type: "Персональна виставка",
-    venue: "BAK Art Gallery",
-    address: "вул. Героїв УПА, 12, Львів",
-    note: "Кураторка — Марія Бак",
-  },
-  {
-    date: "15.05",
-    title: "Дорога в Карпати",
-    type: "Презентація виставки картин",
-    venue: "KONTORA Art Hall · Kontora Light",
-    address: "вул. Шпитальна, 11, Львів",
-    note: "",
-  },
-  {
-    date: "18.03 — 07.04",
-    title: "Геометрія саду",
-    type: "Виставка",
-    venue: "Центр сучасного мистецтва, Ратуша",
-    address: "вул. Галицька, 4А, Івано-Франківськ",
-    note: "",
-  },
+  { date: "15.08 — 28.08.2026", title: "А що, якщо?", type: "Персональна виставка",
+    venue: "BAK Art Gallery", place: "вул. Героїв УПА, 12, Львів", note: "Кураторка — Марія Бак",
+    image: "assets/works/pastel-figure.jpg" },
+  { date: "15.05", title: "Дорога в Карпати", type: "Презентація виставки картин",
+    venue: "KONTORA Art Hall", place: "вул. Шпитальна, 11, Львів", note: "",
+    image: "assets/works/carpathian-cutout.jpg" },
+  { date: "18.03 — 07.04", title: "Геометрія саду", type: "Виставка",
+    venue: "Центр сучасного мистецтва, Ратуша", place: "Івано-Франківськ", note: "",
+    image: "assets/works/purple-trees.jpg" },
 ];
+
+/* Біографія: перший абзац — велика цитата, що «проявляється» при прокручуванні. */
+window.ABOUT = {
+  quote: "Я не прагну відтворювати світ таким, яким ми його бачимо. Мене більше цікавить те, що приховане за видимим: ідеї, питання, внутрішня напруга, відчуття, які важко сформулювати словами.",
+  paragraphs: [
+    "Саме тому кожна серія моїх робіт починається не з образу, а з думки.",
+    "Я не прив’язую себе до однієї теми чи сюжету. Людина, природа, архітектура або космос — це різні способи говорити про одне й те саме: пошук сенсу, межі людського досвіду та наше прагнення зрозуміти світ трохи глибше.",
+  ],
+};

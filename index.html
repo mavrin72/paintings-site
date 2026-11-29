@@ -4,34 +4,137 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Віталій Свищ — художник</title>
-  <meta name="description" content="Віталій Свищ — сучасний український художник зі Львова. Живопис, рельєфні роботи, виставки.">
+  <meta name="description" content="Віталій Свищ — сучасний український художник зі Львова. Синя серія, «Геометрія саду», «Дорога в Карпати». Роботи доступні для придбання.">
   <meta property="og:title" content="Віталій Свищ — художник">
-  <meta property="og:description" content="Віталій Свищ — сучасний український художник зі Львова.">
+  <meta property="og:description" content="Сучасний український художник зі Львова. Живопис — не відповідь, а інструмент мислення.">
   <meta property="og:image" content="assets/works/black-hole-hand.jpg">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#070b22">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Inter+Tight:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
-  <script src="js/site.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
-<body class="page-home" data-page="home">
-  <a class="skip-link" href="#main">Перейти до змісту</a>
-  <header class="site-header">
-    <a class="brand" href="index.html" data-brand>vitaly svishch</a>
-    <div class="menu">
-      <nav id="nav" aria-label="Головне меню">
-        <a href="works.html" data-page="works">Роботи</a>
-        <a href="exhibitions.html" data-page="exhibitions">Виставки</a>
-        <a href="about.html" data-page="about">Про</a>
-        <a href="contact.html" data-page="contact">Контакти</a>
-      </nav>
-      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false"><span>МЕНЮ</span><span aria-hidden="true">©</span></button>
-    </div>
+<body>
+  <a class="skip-link" href="#works">Перейти до робіт</a>
+  <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+
+  <header class="nav">
+    <a class="nav-logo" href="#top" aria-label="На початок">ВС<i>✦</i></a>
+    <nav class="nav-links" aria-label="Розділи">
+      <a href="#works">Роботи</a>
+      <a href="#exhibitions">Виставки</a>
+      <a href="#about">Про</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="overlay-menu">Меню</button>
   </header>
 
-  <main class="home" id="main">
-    <img id="home-image" src="assets/works/black-hole-hand.jpg" alt="Віталій Свищ, картина з синьої серії" fetchpriority="high">
-    <p class="home-caption" id="home-caption"></p>
+  <div class="overlay-menu" id="overlay-menu" hidden>
+    <nav aria-label="Меню">
+      <a href="#works"><span>01</span>Роботи</a>
+      <a href="#exhibitions"><span>02</span>Виставки</a>
+      <a href="#about"><span>03</span>Про</a>
+      <a href="#contact"><span>04</span>Контакти</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 1. Перший екран: картина, розкладена на блоки -->
+    <section class="hero" id="top" data-theme='{"bg":"#070b22","fg":"#f1f4ff","accent":"#9db8ff"}'>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="stars" data-stars="26" aria-hidden="true"></div>
+      <div class="hero-meta">
+        <span>Сучасний український художник</span>
+        <span>Львів, Україна</span>
+      </div>
+      <h1 class="hero-title" aria-label="Віталій Свищ">
+        <span class="line"><span>Віталій</span></span>
+        <span class="line"><span>Свищ</span></span>
+      </h1>
+      <a class="hero-scroll" href="#works">Гортайте<i aria-hidden="true">↓</i></a>
+    </section>
+
+    <!-- 2. Біжучий рядок -->
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <!-- 3. Індекс серій -->
+    <section class="index" id="works" data-theme='{"bg":"#070b22","fg":"#f1f4ff","accent":"#9db8ff"}'>
+      <div class="index-head">
+        <p class="eyebrow">Роботи</p>
+        <p class="index-stats" id="index-stats"></p>
+      </div>
+      <ol class="index-list" id="index-list"></ol>
+    </section>
+
+    <!-- 4. Серії (генеруються з data.js) -->
+    <div id="chapters"></div>
+
+    <!-- 5. Виставки -->
+    <section class="shows" id="exhibitions" data-theme='{"bg":"#0b0b0d","fg":"#f4f4f4","accent":"#9db8ff"}'>
+      <div class="section-head">
+        <p class="eyebrow">Виставки</p>
+        <h2 class="section-title">Де бачити<br>роботи наживо</h2>
+      </div>
+      <ol class="shows-list" id="shows-list"></ol>
+    </section>
+
+    <!-- 6. Про -->
+    <section class="about" id="about" data-theme='{"bg":"#eef1fa","fg":"#0b1240","accent":"#2b4fe0"}'>
+      <div class="about-grid">
+        <div class="about-side">
+          <p class="eyebrow">Про художника</p>
+          <figure class="about-photo"><img id="about-photo" alt="Віталій Свищ"></figure>
+        </div>
+        <div class="about-body">
+          <p class="about-quote" id="about-quote"></p>
+          <div class="about-text" id="about-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Контакти -->
+    <section class="contact" id="contact" data-theme='{"bg":"#1f3fd6","fg":"#ffffff","accent":"#0b0b0d"}'>
+      <div class="stars" data-stars="14" aria-hidden="true"></div>
+      <p class="eyebrow">Контакти</p>
+      <a class="contact-big" id="contact-big" target="_blank" rel="noopener">
+        <span>Напишіть</span><span>мені <i aria-hidden="true">↗</i></span>
+      </a>
+      <p class="contact-note">Придбати роботу, замовити картину, запросити на виставку чи до співпраці.</p>
+      <ul class="contact-links" id="contact-links"></ul>
+      <footer class="footer">
+        <span>© <span id="year"></span> Віталій Свищ</span>
+        <a href="#top">Нагору ↑</a>
+      </footer>
+    </section>
   </main>
+
+  <!-- Перегляд роботи -->
+  <dialog class="viewer" id="viewer" aria-label="Перегляд роботи">
+    <div class="viewer-top">
+      <span id="viewer-count"></span>
+      <button type="button" id="viewer-close">Закрити ✕</button>
+    </div>
+    <div class="viewer-stage">
+      <button class="viewer-arrow" type="button" id="viewer-prev" aria-label="Попередня робота">←</button>
+      <img id="viewer-img" alt="">
+      <button class="viewer-arrow" type="button" id="viewer-next" aria-label="Наступна робота">→</button>
+    </div>
+    <div class="viewer-info">
+      <div>
+        <p class="viewer-series" id="viewer-series"></p>
+        <h3 class="viewer-title" id="viewer-title"></h3>
+      </div>
+      <p class="viewer-text" id="viewer-text"></p>
+      <div class="viewer-meta" id="viewer-meta"></div>
+      <a class="btn" id="viewer-enquire" target="_blank" rel="noopener">Запитати про роботу ↗</a>
+    </div>
+  </dialog>
+
+  <div class="float-preview" id="float-preview" aria-hidden="true"><img alt=""></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span>Дивитись</span></div>
 </body>
 </html>
