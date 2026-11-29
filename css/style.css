@@ -571,6 +571,19 @@ dialog[open] ~ .cursor { display: none; }
 .wall-close { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding: 8px 0; }
 .wall { overscroll-behavior: contain; }
 
+/* Легкий режим для телефонів і планшетів: без повноекранних шарів, що гальмують прокрутку */
+.lite .bg-blocks, .lite .gl-layer { display: none; }
+.lite .grain { animation: none; mix-blend-mode: normal; opacity: 0.05; inset: 0; }
+.lite .grain::after { display: none; }
+.lite body { transition: background-color 600ms ease, color 600ms ease; }
+.lite .hero-canvas { will-change: auto; }
+.lite .nav {
+  mix-blend-mode: normal; color: var(--fg);
+  padding-top: 14px; padding-bottom: 22px;
+  background: linear-gradient(180deg, var(--bg) 55%, transparent);
+  transition: color 600ms ease;
+}
+
 @media (max-width: 960px) {
   .nav-links { display: none; }
   .nav-burger { display: block; }

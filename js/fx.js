@@ -12,6 +12,9 @@
   "use strict";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
+  // на сенсорних екранах — легкий режим: фон міняється звичайним плавним переходом кольору
+  const lite = matchMedia("(hover: none), (pointer: coarse)").matches;
+  if (lite) document.documentElement.classList.add("lite");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -21,7 +24,7 @@
      1. БЛОЧНИЙ ФОН
      ========================================================= */
   const bg = $("#bg-blocks");
-  const bctx = bg && bg.getContext("2d");
+  const bctx = bg && !lite && bg.getContext("2d");
   const hex = (h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
   let BW = 0, BH = 0, cs = 80, cols = 0, rows = 0, cur = [], from = [], target = null, start = 0, animating = false, lastScroll = scrollY, dirDown = true;
 

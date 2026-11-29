@@ -13,7 +13,10 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const fine = matchMedia("(pointer: fine)").matches;
   const SITE = window.SITE || {};
-  const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Сенсорні екрани (телефон, планшет): прокрутка йде окремим потоком, і WebGL-картини
+  // відставали б від сторінки. Там лишаємо тільки перший екран, у легшій якості.
+  const lite = matchMedia("(hover: none), (pointer: coarse)").matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
 
   /* ---------- Вказівник (спільний для всіх ефектів) ---------- */
   const P = { x: innerWidth / 2, y: innerHeight / 2, sx: innerWidth / 2, sy: innerHeight / 2, moved: false, touchAt: 0 };
@@ -197,7 +200,7 @@
      ========================================================= */
   const layer = document.getElementById("gl-layer");
   let gl = null;
-  if (layer && !reduced) {
+  if (layer && !reduced && !lite) {
     try { gl = layer.getContext("webgl", { antialias: true, alpha: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
   }
   if (!gl) return;
