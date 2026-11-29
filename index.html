@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Віталій Свищ — художник</title>
-  <meta name="description" content="Віталій Свищ — сучасний український художник зі Львова. Синя серія, «Геометрія саду», «Дорога в Карпати». Роботи доступні для придбання.">
-  <meta property="og:title" content="Віталій Свищ — художник">
-  <meta property="og:description" content="Сучасний український художник зі Львова. Живопис — не відповідь, а інструмент мислення.">
+  <meta name="description" content="Віталій Свищ (Vitaly Svishch) — сучасний український художник зі Львова. Contemporary Ukrainian artist based in Lviv.">
+  <meta property="og:title" content="Віталій Свищ — Vitaly Svishch">
+  <meta property="og:description" content="Сучасний український художник зі Львова · Contemporary Ukrainian artist, Lviv">
   <meta property="og:image" content="assets/works/black-hole-hand.jpg">
   <meta name="theme-color" content="#070b22">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -18,26 +18,33 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#works">Перейти до робіт</a>
+  <a class="skip-link" href="#works" data-i18n="skip">Перейти до робіт</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
 
   <header class="nav">
-    <a class="nav-logo" href="#top" aria-label="На початок">ВС<i>✦</i></a>
-    <nav class="nav-links" aria-label="Розділи">
-      <a href="#works">Роботи</a>
-      <a href="#exhibitions">Виставки</a>
-      <a href="#about">Про</a>
-      <a href="#contact">Контакти</a>
-    </nav>
-    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="overlay-menu">Меню</button>
+    <a class="nav-logo" href="#top" aria-label="Віталій Свищ"><span data-i18n="logo">ВС</span><i>✦</i></a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Sections">
+        <a href="#works" data-i18n="nav_works">Роботи</a>
+        <a href="#exhibitions" data-i18n="nav_shows">Виставки</a>
+        <a href="#about" data-i18n="nav_about">Про</a>
+        <a href="#contact" data-i18n="nav_contact">Контакти</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Мова / Language">
+        <button type="button" data-lang="uk" lang="uk" aria-label="Українська">UA</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+      </div>
+      <button class="nav-burger" type="button" aria-expanded="false" aria-controls="overlay-menu" data-i18n="menu">Меню</button>
+    </div>
   </header>
 
   <div class="overlay-menu" id="overlay-menu" hidden>
-    <nav aria-label="Меню">
-      <a href="#works"><span>01</span>Роботи</a>
-      <a href="#exhibitions"><span>02</span>Виставки</a>
-      <a href="#about"><span>03</span>Про</a>
-      <a href="#contact"><span>04</span>Контакти</a>
+    <nav aria-label="Menu">
+      <a href="#works"><span>01</span><b data-i18n="nav_works">Роботи</b></a>
+      <a href="#exhibitions"><span>02</span><b data-i18n="nav_shows">Виставки</b></a>
+      <a href="#about"><span>03</span><b data-i18n="nav_about">Про</b></a>
+      <a href="#contact"><span>04</span><b data-i18n="nav_contact">Контакти</b></a>
     </nav>
   </div>
 
@@ -48,14 +55,14 @@
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="stars" data-stars="26" aria-hidden="true"></div>
       <div class="hero-meta">
-        <span>Сучасний український художник</span>
-        <span>Львів, Україна</span>
+        <span data-site="role">Сучасний український художник</span>
+        <span data-site="city">Львів, Україна</span>
       </div>
-      <h1 class="hero-title" aria-label="Віталій Свищ">
+      <h1 class="hero-title" id="hero-title">
         <span class="line"><span>Віталій</span></span>
         <span class="line"><span>Свищ</span></span>
       </h1>
-      <a class="hero-scroll" href="#works">Гортайте<i aria-hidden="true">↓</i></a>
+      <a class="hero-scroll" href="#works"><span data-i18n="scroll">Гортайте</span><i aria-hidden="true">↓</i></a>
     </section>
 
     <!-- 2. Біжучий рядок -->
@@ -64,7 +71,7 @@
     <!-- 3. Індекс серій -->
     <section class="index" id="works" data-theme='{"bg":"#070b22","fg":"#f1f4ff","accent":"#9db8ff"}'>
       <div class="index-head">
-        <p class="eyebrow">Роботи</p>
+        <p class="eyebrow" data-i18n="works">Роботи</p>
         <p class="index-stats" id="index-stats"></p>
       </div>
       <ol class="index-list" id="index-list"></ol>
@@ -76,8 +83,8 @@
     <!-- 5. Виставки -->
     <section class="shows" id="exhibitions" data-theme='{"bg":"#0b0b0d","fg":"#f4f4f4","accent":"#9db8ff"}'>
       <div class="section-head">
-        <p class="eyebrow">Виставки</p>
-        <h2 class="section-title">Де бачити<br>роботи наживо</h2>
+        <p class="eyebrow" data-i18n="shows">Виставки</p>
+        <h2 class="section-title" data-i18n-html="shows_title">Де бачити<br>роботи наживо</h2>
       </div>
       <ol class="shows-list" id="shows-list"></ol>
     </section>
@@ -86,8 +93,8 @@
     <section class="about" id="about" data-theme='{"bg":"#eef1fa","fg":"#0b1240","accent":"#2b4fe0"}'>
       <div class="about-grid">
         <div class="about-side">
-          <p class="eyebrow">Про художника</p>
-          <figure class="about-photo"><img id="about-photo" alt="Віталій Свищ"></figure>
+          <p class="eyebrow" data-i18n="about">Про художника</p>
+          <figure class="about-photo"><img id="about-photo" alt=""></figure>
         </div>
         <div class="about-body">
           <p class="about-quote" id="about-quote"></p>
@@ -99,29 +106,29 @@
     <!-- 7. Контакти -->
     <section class="contact" id="contact" data-theme='{"bg":"#1f3fd6","fg":"#ffffff","accent":"#0b0b0d"}'>
       <div class="stars" data-stars="14" aria-hidden="true"></div>
-      <p class="eyebrow">Контакти</p>
+      <p class="eyebrow" data-i18n="contact">Контакти</p>
       <a class="contact-big" id="contact-big" target="_blank" rel="noopener">
-        <span>Напишіть</span><span>мені <i><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></i></span>
+        <span data-i18n="contact_1">Напишіть</span><span><b data-i18n="contact_2">мені</b> <i><svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></i></span>
       </a>
-      <p class="contact-note">Придбати роботу, замовити картину, запросити на виставку чи до співпраці.</p>
+      <p class="contact-note" data-i18n="contact_note">Придбати роботу, замовити картину, запросити на виставку чи до співпраці.</p>
       <ul class="contact-links" id="contact-links"></ul>
       <footer class="footer">
-        <span>© <span id="year"></span> Віталій Свищ</span>
-        <a href="#top">Нагору ↑</a>
+        <span>© <span id="year"></span> <span data-site="name">Віталій Свищ</span></span>
+        <a href="#top" data-i18n="to_top">Нагору ↑</a>
       </footer>
     </section>
   </main>
 
   <!-- Перегляд роботи -->
-  <dialog class="viewer" id="viewer" aria-label="Перегляд роботи">
+  <dialog class="viewer" id="viewer">
     <div class="viewer-top">
       <span id="viewer-count"></span>
-      <button type="button" id="viewer-close">Закрити ✕</button>
+      <button type="button" id="viewer-close"><span data-i18n="close">Закрити</span> ✕</button>
     </div>
     <div class="viewer-stage">
-      <button class="viewer-arrow" type="button" id="viewer-prev" aria-label="Попередня робота">←</button>
+      <button class="viewer-arrow" type="button" id="viewer-prev" data-i18n-label="prev">←</button>
       <img id="viewer-img" alt="">
-      <button class="viewer-arrow" type="button" id="viewer-next" aria-label="Наступна робота">→</button>
+      <button class="viewer-arrow" type="button" id="viewer-next" data-i18n-label="next">→</button>
     </div>
     <div class="viewer-info">
       <div>
@@ -130,11 +137,11 @@
       </div>
       <p class="viewer-text" id="viewer-text"></p>
       <div class="viewer-meta" id="viewer-meta"></div>
-      <a class="btn" id="viewer-enquire" target="_blank" rel="noopener">Запитати про роботу <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
+      <a class="btn" id="viewer-enquire" target="_blank" rel="noopener"><span data-i18n="enquire">Запитати про роботу</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></a>
     </div>
   </dialog>
 
   <div class="float-preview" id="float-preview" aria-hidden="true"><img alt=""></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span>Дивитись</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span data-i18n="view">Дивитись</span></div>
 </body>
 </html>
