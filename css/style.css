@@ -55,6 +55,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .eyebrow::before { content: "✦ "; color: var(--accent); }
 
+/* Стрілка ↗ намальована SVG, бо iOS показує символ як емодзі */
+.arrow { width: 0.75em; height: 0.75em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: square; vertical-align: 0.02em; }
+.contact-big .arrow { stroke-width: 3.2; vertical-align: 0.05em; }
+.btn .arrow { width: 1em; height: 1em; margin-left: 6px; stroke-width: 2.2; }
+
 /* ---------- Прогрес прокрутки ---------- */
 .progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 200; pointer-events: none; }
 .progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: background-color 900ms; }
