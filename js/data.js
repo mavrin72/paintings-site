@@ -10,6 +10,7 @@ window.SITE = {
   role: { uk: "Сучасний український художник", en: "Contemporary Ukrainian artist" },
   city: { uk: "Львів, Україна", en: "Lviv, Ukraine" },
   heroImage: "assets/works/black-hole-hand.jpg", // картина, з якої складається мозаїка на першому екрані
+  portrait: "assets/works/portrait.jpg",          // фото в розділі «Про»
   heroFocusY: 0.35,                               // яку частину картини показувати по вертикалі (0 — верх, 1 — низ)
   manifesto: { uk: "Живопис — не відповідь, а інструмент мислення", en: "Painting is not an answer but a tool for thinking" },
 

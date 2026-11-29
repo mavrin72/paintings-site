@@ -298,6 +298,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- 6. Про ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(220px, 30%) 1fr; gap: clamp(30px, 6vw, 110px); }
 .about-side { display: grid; gap: 28px; align-content: start; position: sticky; top: 110px; align-self: start; }
+.about-photo { margin: 0; position: relative; overflow: hidden; background: var(--accent); transition: background-color 900ms; }
+.about-photo img { width: 100%; filter: grayscale(1) contrast(1.12) brightness(1.06); mix-blend-mode: multiply; transition: filter 700ms var(--ease), mix-blend-mode 0s; }
+.about-photo:hover img { filter: none; mix-blend-mode: normal; }
 .about-quote {
   margin: 0 0 clamp(50px, 7vw, 110px);
   font-family: var(--display); font-weight: 500;
@@ -431,6 +434,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .chapter-num { font-size: clamp(70px, 22vw, 140px); margin-bottom: 14px; }
   .about-grid { grid-template-columns: 1fr; }
   .about-side { position: relative; top: 0; }
+  .about-photo { max-width: 420px; }
   .about-text { grid-template-columns: 1fr; }
   .show { grid-template-columns: 1fr; gap: 10px; }
   .viewer[open] { grid-template-columns: 1fr; grid-template-rows: auto auto auto; overflow-y: auto; }
