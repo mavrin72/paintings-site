@@ -142,7 +142,8 @@
     const mouse = { x: 0, y: 0 };
 
     const resize = () => {
-      W = heroCanvas.clientWidth; H = heroCanvas.clientHeight;
+      const r = heroCanvas.getBoundingClientRect();
+      W = Math.round(r.width); H = Math.round(r.height);
       heroCanvas.width = Math.round(W * DPR); heroCanvas.height = Math.round(H * DPR);
       gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
     };
@@ -155,6 +156,9 @@
       lastDraw = now;
       const t = reduced ? 99 : (now - t0) / 1000;
       const rect = heroCanvas.getBoundingClientRect();
+      // iPhone змінює висоту екрана після завантаження (панель адреси) — підлаштовуємо буфер,
+      // інакше картину розтягує
+      if (Math.round(rect.width) !== W || Math.round(rect.height) !== H) resize();
       // куди дивиться лінза: курсор миші, дотик або повільний дрейф
       const touching = now - P.touchAt < 2200;
       let tx, ty, target;
@@ -197,6 +201,7 @@
     }).catch(() => document.body.classList.add("is-loaded"));
 
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) schedule(); }).observe(heroCanvas);
+    if (window.ResizeObserver) new ResizeObserver(() => { resize(); schedule(); }).observe(heroCanvas);
     let rt;
     addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { resize(); schedule(); }, 120); });
   }
