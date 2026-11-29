@@ -15,6 +15,14 @@
   // на сенсорних екранах — легкий режим: фон міняється звичайним плавним переходом кольору
   const lite = matchMedia("(hover: none), (pointer: coarse)").matches;
   if (lite) document.documentElement.classList.add("lite");
+
+  // Зменшена копія роботи (assets/works/sm/, готується tools/resize.py) — для сітки, стіни й прев’ю
+  window.smallImage = (src) => (src || "").replace(/assets\/works\/(?!sm\/)/, "assets/works/sm/");
+  // якщо зменшеної копії немає (нову роботу додали без tools/resize.py) — беремо оригінал
+  document.addEventListener("error", (e) => {
+    const t = e.target;
+    if (t.tagName === "IMG" && t.dataset.full && t.getAttribute("src") !== t.dataset.full) t.src = t.dataset.full;
+  }, true);
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -184,7 +192,7 @@
         el.setAttribute("aria-label", api.tr(w.title));
         el.tabIndex = cx === 0 && cy === 0 ? 0 : -1;
         const img = document.createElement("img");
-        img.src = w.image; img.alt = ""; img.decoding = "async";
+        img.src = window.smallImage(w.image); img.dataset.full = w.image; img.alt = ""; img.decoding = "async";
         if (!w._ar) img.onload = () => { w._ar = img.naturalHeight / img.naturalWidth; scheduleRebuild(); };
         const cap = document.createElement("span");
         cap.className = "wall-cap";
@@ -315,7 +323,7 @@
     });
     // зображення горизонтальної серії вантажимо одразу, щоб знати ширину доріжки
     $$(".chapter--h img").forEach((img) => {
-      img.loading = "eager";
+      if (innerWidth > 900) img.loading = "eager";   // на телефоні лишаємо ліниве завантаження
       if (!img.complete) img.addEventListener("load", measureH, { once: true });
     });
     measureH();

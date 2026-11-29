@@ -146,9 +146,13 @@
       heroCanvas.width = Math.round(W * DPR); heroCanvas.height = Math.round(H * DPR);
       gl.viewport(0, 0, heroCanvas.width, heroCanvas.height);
     };
+    let lastDraw = 0;
     const frame = (now) => {
       running = false;
       if (!tex) return;
+      // на телефоні — 30 кадрів/с: дрейф чорної діри повільний, різниці не видно, а батарея дякує
+      if (lite && now - lastDraw < 32 && t0 && now - t0 > 2500) { schedule(); return; }
+      lastDraw = now;
       const t = reduced ? 99 : (now - t0) / 1000;
       const rect = heroCanvas.getBoundingClientRect();
       // куди дивиться лінза: курсор миші, дотик або повільний дрейф
@@ -184,7 +188,9 @@
 
     resize();
     mouse.x = W * 0.6; mouse.y = H * 0.4;
-    loadImage(SITE.heroImage).then((i) => {
+    // на телефоні — зменшена копія (1200 px): швидше і менше пам’яті
+    const heroSrc = lite && window.smallImage ? window.smallImage(SITE.heroImage) : SITE.heroImage;
+    loadImage(heroSrc).catch(() => loadImage(SITE.heroImage)).then((i) => {
       img = i; tex = texture(gl, i); t0 = performance.now();
       document.body.classList.add("is-loaded");
       schedule();

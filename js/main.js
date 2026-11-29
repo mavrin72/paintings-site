@@ -100,7 +100,7 @@
     entries.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add("is-in"); revealObs.unobserve(e.target); }
     });
-  }, { rootMargin: "0px 0px -12% 0px" });
+  }, { rootMargin: "0px 0px 8% 0px" });   // відкриваємо трохи раніше, ніж картка зайде в кадр
 
   /* ---------- Рендер усього, що залежить від мови ---------- */
   let quoteWords = [];
@@ -139,7 +139,7 @@
       const li = el("li");
       const a = el("a");
       a.href = "#series-" + s.id;
-      if (s.works[0]) a.dataset.preview = s.works[0].image;
+      if (s.works[0]) a.dataset.preview = window.smallImage(s.works[0].image);
       a.append(el("span", "num", pad(i + 1)), el("span", "name", tr(s.title)), el("span", "count", count(s.works.length, "work")));
       li.append(a);
       indexList.append(li);
@@ -174,7 +174,8 @@
         card.setAttribute("aria-label", ui("open_work") + ": " + tr(w.title));
         const frame = el("div", "card-frame");
         const img = el("img");
-        img.src = w.image; img.alt = tr(w.title); img.loading = "lazy"; img.decoding = "async";
+        img.src = window.smallImage(w.image); img.dataset.full = w.image;
+        img.alt = tr(w.title); img.loading = "lazy"; img.decoding = "async";
         frame.append(img);
         const cap = el("div", "card-cap");
         cap.append(el("b", null, tr(w.title)), el("span", null, [w.year, w.status === "sold" ? ui("sold") : ""].filter(Boolean).join(" · ")));
@@ -203,7 +204,7 @@
     showsList.textContent = "";
     EXHIBITIONS.forEach((x) => {
       const li = el("li", "show reveal");
-      if (x.image) li.dataset.preview = x.image;
+      if (x.image) li.dataset.preview = window.smallImage(x.image);
       li.append(el("div", "show-date", tr(x.date)));
       const mid = el("div");
       mid.append(el("h3", "show-title", tr(x.title)));
