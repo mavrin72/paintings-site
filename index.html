@@ -12,14 +12,20 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=Inter+Tight:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200..900&family=Inter+Tight:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/data.js" defer></script>
+  <script src="js/fx.js" defer></script>
+  <script src="js/gl.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#works" data-i18n="skip">Перейти до робіт</a>
   <div class="progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <!-- шари ефектів: блочний фон, WebGL-картини, фактура полотна -->
+  <canvas class="bg-blocks" id="bg-blocks" aria-hidden="true"></canvas>
+  <canvas class="gl-layer" id="gl-layer" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
     <a class="nav-logo" href="#top" aria-label="Віталій Свищ"><span data-i18n="logo">ВС</span><i>✦</i></a>
@@ -72,7 +78,10 @@
     <section class="index" id="works" data-theme='{"bg":"#070b22","fg":"#f1f4ff","accent":"#9db8ff"}'>
       <div class="index-head">
         <p class="eyebrow" data-i18n="works">Роботи</p>
-        <p class="index-stats" id="index-stats"></p>
+        <div class="index-meta">
+          <p class="index-stats" id="index-stats"></p>
+          <button class="wall-open" type="button" id="wall-open"><span id="wall-open-label">Стіна майстерні</span> <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10"/></svg></button>
+        </div>
       </div>
       <ol class="index-list" id="index-list"></ol>
     </section>
@@ -141,7 +150,16 @@
     </div>
   </dialog>
 
+  <!-- Стіна майстерні: усі роботи на нескінченному полотні -->
+  <div class="wall" id="wall" hidden>
+    <div class="wall-plane" id="wall-plane"></div>
+    <div class="wall-ui">
+      <p class="wall-hint"><span data-i18n="wall_open">Стіна майстерні</span> · <span data-i18n="wall_hint">Тягніть, щоб роздивитись</span></p>
+      <button type="button" class="wall-close" id="wall-close"><span data-i18n="close">Закрити</span> ✕</button>
+    </div>
+  </div>
+
   <div class="float-preview" id="float-preview" aria-hidden="true"><img alt=""></div>
-  <div class="cursor" id="cursor" aria-hidden="true"><span data-i18n="view">Дивитись</span></div>
+  <div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-hole"></span><span class="cursor-label" id="cursor-label" data-i18n="view">Дивитись</span></div>
 </body>
 </html>

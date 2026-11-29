@@ -81,6 +81,7 @@
     root.style.setProperty("--accent", t.accent);
     const meta = $('meta[name="theme-color"]');
     if (meta) meta.content = t.bg;
+    window.dispatchEvent(new CustomEvent("site:theme", { detail: t }));
   };
   const themeObs = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting && e.target.isConnected) applyTheme(JSON.parse(e.target.dataset.theme)); });
@@ -131,6 +132,7 @@
 
     // індекс серій
     $("#index-stats").textContent = [count(ALL.length, "work"), count(SERIES.length, "series"), count(EXHIBITIONS.length, "show")].join(" · ");
+    $("#wall-open-label").textContent = ui("wall_open");
     const indexList = $("#index-list");
     indexList.textContent = "";
     SERIES.forEach((s, i) => {
@@ -148,7 +150,8 @@
     chapters.textContent = "";
     let idx = 0;
     SERIES.forEach((s, i) => {
-      const sec = el("section", "chapter");
+      const horizontal = s.layout === "horizontal";
+      const sec = el("section", "chapter" + (horizontal ? " chapter--h" : ""));
       sec.id = "series-" + s.id;
       sec.dataset.theme = JSON.stringify(s.theme);
       if (s.stars) {
@@ -162,8 +165,8 @@
       if (tr(s.kicker)) head.append(el("p", "chapter-kicker", tr(s.kicker)));
       if (tr(s.text)) head.append(el("p", "chapter-text", tr(s.text)));
 
-      const grid = el("div", "chapter-grid");
-      const cols = [el("div", "chapter-col"), el("div", "chapter-col")];
+      const grid = el("div", horizontal ? "h-cards" : "chapter-grid");
+      const cols = horizontal ? [grid, grid] : [el("div", "chapter-col"), el("div", "chapter-col")];
       s.works.forEach((w, j) => {
         const card = el("button", "card");
         card.type = "button";
@@ -178,9 +181,18 @@
         card.append(frame, cap);
         cols[j % 2].append(card);
       });
-      grid.append(cols[0]);
-      if (cols[1].childNodes.length) grid.append(cols[1]);
-      sec.append(head, grid);
+      if (horizontal) {
+        // закріплена секція: гортаєш вниз — роботи їдуть вбік (див. fx.js)
+        const sticky = el("div", "h-sticky");
+        const track = el("div", "h-track");
+        track.append(head, grid);
+        sticky.append(track);
+        sec.append(sticky);
+      } else {
+        grid.append(cols[0]);
+        if (cols[1].childNodes.length) grid.append(cols[1]);
+        sec.append(head, grid);
+      }
       chapters.append(sec);
       themeObs.observe(sec);
       navObs.observe(sec);
@@ -242,6 +254,7 @@
 
     if (viewer.open) show(current);
     onScroll();
+    window.dispatchEvent(new CustomEvent("site:rendered", { detail: { instant: !!instant } }));
   };
 
   /* ---------- Перемикач мови ---------- */
@@ -284,14 +297,12 @@
   /* ---------- Плаваюче прев’ю й курсор (делегування подій) ---------- */
   const preview = $("#float-preview");
   const previewImg = $("img", preview);
-  const cursor = $("#cursor");
   let mx = innerWidth / 2, my = innerHeight / 2, px = mx, py = my;
   if (finePointer && !reduced) {
     addEventListener("pointermove", (e) => { mx = e.clientX; my = e.clientY; }, { passive: true });
     const follow = () => {
       px += (mx - px) * 0.14; py += (my - py) * 0.14;
       preview.style.transform = `translate3d(${px + 30}px, ${py - 120}px, 0) rotate(${(mx - px) * 0.05}deg)`;
-      cursor.style.translate = `${mx}px ${my}px`;
       requestAnimationFrame(follow);
     };
     follow();
@@ -299,7 +310,6 @@
       const pv = e.target.closest("[data-preview]");
       if (pv) { previewImg.src = pv.dataset.preview; preview.classList.add("is-visible"); }
       else preview.classList.remove("is-visible");
-      cursor.classList.toggle("is-visible", !!e.target.closest(".card"));
     });
   }
 
@@ -332,10 +342,14 @@
   document.addEventListener("click", (e) => {
     const c = e.target.closest(".card");
     if (!c) return;
-    show(+c.dataset.index);
-    cursor.classList.remove("is-visible");
-    viewer.showModal();
+    openWork(+c.dataset.index);
   });
+  function openWork(i) {
+    show(i);
+    if (!viewer.open) viewer.showModal();
+  }
+  // API для fx.js (стіна майстерні)
+  window.SiteAPI = { works: ALL, tr: (v) => tr(v), ui: (k) => ui(k), openWork };
   $("#viewer-close").addEventListener("click", () => viewer.close());
   $("#viewer-prev").addEventListener("click", () => show(current - 1));
   $("#viewer-next").addEventListener("click", () => show(current + 1));
@@ -357,9 +371,13 @@
   ["works", "exhibitions", "about", "contact"].forEach((id) => { const s = document.getElementById(id); if (s) navObs.observe(s); });
   render(false);
 
-  /* ---------- Hero: картина, розкладена на блоки ---------- */
+  /* ---------- Hero: картина, розкладена на блоки ----------
+     Основна версія — WebGL з чорною дірою (gl.js). Ця 2D-версія — запасна,
+     якщо WebGL недоступний. */
+  if (window.__heroGL) return;
   const canvas = $("#hero-canvas");
   const ctx = canvas.getContext("2d");
+  if (!ctx) return;
   const heroImg = new Image();
   let W = 0, H = 0, cells = [], cellSize = 60, off = null, overlays = [], t0 = 0, heroVisible = true;
 

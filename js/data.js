@@ -42,6 +42,7 @@ window.SERIES = [
     },
     theme: { bg: "#0c1c6b", fg: "#f1f4ff", accent: "#9db8ff" },
     stars: true,
+    layout: "horizontal", // закріплена горизонтальна галерея (на телефоні — звичайна сітка)
     works: [
       { image: "assets/works/black-hole-hand.jpg", title: { uk: "Горизонт подій", en: "Event Horizon" }, medium: ACRYLIC_CANVAS, size: { uk: "50 × 50 см", en: "50 × 50 cm" }, year: "2026", price: "", status: "available",
         text: { uk: "Спроба зафіксувати чорну діру на полотні: прозора тканина і рука, що тягнеться до порожнечі.",
@@ -160,6 +161,7 @@ window.UI = {
     open_work: "Відкрити роботу", prev: "Попередня робота", next: "Наступна робота",
     work: ["робота", "роботи", "робіт"], series: ["серія", "серії", "серій"], show: ["виставка", "виставки", "виставок"],
     page_title: "Віталій Свищ — художник",
+    wall_open: "Стіна майстерні", wall_hint: "Тягніть, щоб роздивитись", drag: "Тягни",
   },
   en: {
     logo: "VS", skip: "Skip to works", nav_works: "Works", nav_shows: "Exhibitions", nav_about: "About", nav_contact: "Contact",
@@ -172,5 +174,6 @@ window.UI = {
     open_work: "Open work", prev: "Previous work", next: "Next work",
     work: ["work", "works", "works"], series: ["series", "series", "series"], show: ["exhibition", "exhibitions", "exhibitions"],
     page_title: "Vitaly Svishch — artist",
+    wall_open: "Studio wall", wall_hint: "Drag to explore", drag: "Drag",
   },
 };
