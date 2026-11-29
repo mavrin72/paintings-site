@@ -186,8 +186,6 @@
     });
 
     // про
-    const photo = $("#about-photo");
-    if (SITE.portrait) { photo.src = SITE.portrait; photo.alt = tr(SITE.name); }
     const quote = $("#about-quote");
     quote.textContent = "";
     const q = tr(ABOUT.quote);
