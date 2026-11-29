@@ -1,0 +1,376 @@
+/* ============================================================
+   Віталій Свищ — сайт художника
+   Мінімалістичний стиль: білий папір, чорний текст, один шрифт.
+   ============================================================ */
+
+:root {
+  --ink: #0b0b0b;
+  --paper: #ffffff;
+  --muted: #7a7a7a;
+  --line: rgba(11, 11, 11, 0.16);
+  --accent: #2f5bd3;            /* синій з його «космічної» серії — лише для дрібниць */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --header-h: 74px;
+  --gutter: clamp(16px, 2.4vw, 42px);
+  --menu-size: clamp(16px, 1.3vw, 21px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --menu-dur: 520ms;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: geometricPrecision;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--paper);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+::selection { background: var(--ink); color: var(--paper); }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; z-index: 1000;
+  padding: 10px 12px; background: var(--ink); color: var(--paper);
+  transform: translateY(-160%); transition: transform 160ms ease;
+}
+.skip-link:focus { transform: none; }
+
+/* ---------- Header + меню ---------- */
+
+.site-header {
+  position: fixed; inset: 0 0 auto; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 var(--gutter);
+  font-size: var(--menu-size);
+  letter-spacing: -0.015em;
+  line-height: 1;
+  pointer-events: none;
+}
+.site-header > * { pointer-events: auto; }
+
+.brand { min-width: 0; overflow: hidden; font-weight: 500; letter-spacing: -0.025em; white-space: nowrap; }
+
+.menu {
+  position: relative;
+  flex: none;
+  display: flex; align-items: center; justify-content: flex-end;
+  height: calc(1em + 20px);
+  padding: 0 14px;
+  background: var(--paper);
+  overflow: hidden;
+  max-width: 7.5em;                         /* закрите: видно лише «МЕНЮ ©» */
+  transition: max-width var(--menu-dur) var(--ease);
+}
+.menu-open .menu { max-width: min(36em, calc(100vw - 2 * var(--gutter) - 7em)); }
+
+.menu nav {
+  display: flex; gap: clamp(14px, 1.7vw, 30px);
+  margin-right: clamp(14px, 1.7vw, 30px);
+  white-space: nowrap;
+  visibility: hidden;
+  transition: visibility 0s linear var(--menu-dur);
+}
+.menu-open .menu nav { visibility: visible; transition-delay: 0s; }
+
+.menu nav a { position: relative; }
+.menu nav a::after,
+.u-line::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px;
+  background: currentColor;
+  transform: scaleX(0); transform-origin: right center;
+  transition: transform 280ms var(--ease);
+}
+.menu nav a:hover::after,
+.menu nav a:focus-visible::after,
+.menu nav a[aria-current="page"]::after,
+.u-line:hover::after { transform: scaleX(1); transform-origin: left center; }
+
+.menu nav, .menu-toggle { flex: none; }
+.menu-toggle { display: inline-flex; gap: 0.3em; align-items: baseline; white-space: nowrap; letter-spacing: inherit; }
+
+/* На головній заголовок лежить на картині — додаємо легке світіння для читабельності */
+.page-home .brand { text-shadow: 0 0 14px rgba(255, 255, 255, 0.9); }
+
+/* ---------- Головна ---------- */
+
+.home {
+  position: fixed; inset: 0;
+  background: #dfe6f3;
+}
+.home img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.home-caption {
+  position: fixed; left: var(--gutter); bottom: clamp(16px, 3vh, 30px);
+  font-size: 12px; color: var(--paper);
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Роботи (слайдер) ---------- */
+
+.page-works { overflow: hidden; }
+
+.works {
+  height: 100vh;
+  padding-top: var(--header-h);
+}
+
+.works-track {
+  display: flex;
+  height: calc(100vh - var(--header-h));
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.works-track::-webkit-scrollbar { display: none; }
+
+.work {
+  flex: 0 0 100vw;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 27vw);
+  gap: clamp(28px, 4vw, 80px);
+  align-items: center;
+  height: 100%;
+  padding: clamp(12px, 1.5vh, 24px) var(--gutter) clamp(34px, 5vh, 60px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.work-visual { display: flex; align-items: center; justify-content: center; height: 100%; min-width: 0; }
+
+.work-zoom { display: flex; max-width: 100%; max-height: 100%; cursor: zoom-in; }
+.work-zoom img {
+  width: auto; height: auto;
+  max-width: 100%;
+  max-height: calc(100vh - var(--header-h) - 64px);
+  object-fit: contain;
+}
+
+.work-copy { align-self: end; max-width: 440px; }
+
+.work-num {
+  margin: 0 0 clamp(16px, 2.4vh, 32px);
+  font-size: 11px; color: var(--muted);
+  letter-spacing: 0.03em; font-variant-numeric: tabular-nums;
+}
+
+.work-copy h1, .work-copy h2 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(28px, 3.2vw, 56px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.97;
+}
+
+.work-series { margin: 12px 0 0; font-size: 12px; color: var(--muted); }
+
+.work-text {
+  max-width: 34ch;
+  margin: clamp(18px, 2.6vh, 36px) 0 0;
+  font-size: clamp(15px, 1.1vw, 18px);
+  line-height: 1.38;
+}
+
+.work-price {
+  margin: clamp(18px, 2.6vh, 34px) 0 0;
+  font-size: clamp(18px, 1.6vw, 26px);
+  letter-spacing: -0.025em;
+}
+.work-price.is-sold { color: var(--muted); }
+
+.work-meta { display: grid; gap: 5px; margin: clamp(16px, 2.2vh, 28px) 0 0; font-size: 12px; color: #2a2a2a; }
+.work-meta p { margin: 0; }
+
+.work-enquire {
+  display: inline-block; margin-top: 22px;
+  font-size: 12px; letter-spacing: 0.02em;
+  border-bottom: 1px solid currentColor;
+}
+.work-enquire:hover { color: var(--accent); }
+
+.works-controls {
+  position: fixed; right: var(--gutter); bottom: 18px; z-index: 5;
+  display: grid; grid-template-columns: 32px auto 32px; gap: 11px; align-items: center;
+  font-size: 11px; font-variant-numeric: tabular-nums;
+}
+.works-controls button {
+  display: grid; place-items: center;
+  width: 32px; height: 32px;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+}
+.works-controls button:hover:not(:disabled) { background: var(--ink); color: var(--paper); transform: scale(1.05); }
+.works-controls button:disabled { opacity: 0.28; cursor: default; }
+.works-controls output { min-width: 48px; text-align: center; }
+
+/* Лайтбокс */
+.lightbox {
+  width: 100vw; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: #0b0b0b; color: #fff;
+}
+.lightbox::backdrop { background: rgba(0, 0, 0, 0.92); }
+.lightbox figure {
+  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%; height: 100%; margin: 0;
+  padding: clamp(50px, 7vh, 80px) clamp(16px, 4vw, 70px) 22px;
+}
+.lightbox img {
+  align-self: center; justify-self: center;
+  width: auto; height: auto; max-width: 100%;
+  max-height: calc(100dvh - 120px);
+  object-fit: contain;
+}
+.lightbox figcaption { padding-top: 14px; font-size: 12px; text-align: center; }
+.lightbox-close { position: fixed; top: 22px; right: var(--gutter); font-size: 12px; color: #fff; }
+
+/* ---------- Текстові сторінки (Про, Виставки) ---------- */
+
+.text-page {
+  min-height: 100vh;
+  padding: calc(var(--header-h) + clamp(36px, 6vw, 100px)) var(--gutter) clamp(70px, 10vw, 160px);
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(120px, 16vw) minmax(0, 1fr);
+  gap: clamp(30px, 6vw, 120px);
+  align-items: start;
+}
+
+.kicker {
+  position: sticky; top: calc(var(--header-h) + 24px);
+  display: grid; gap: 4px;
+  font-size: 10px; letter-spacing: 0.05em; line-height: 1.2;
+  color: var(--muted); text-transform: uppercase;
+}
+
+.about-photo { width: min(100%, 220px); margin-top: 18px; filter: grayscale(1); }
+
+.big-copy { max-width: 1120px; }
+.big-copy p {
+  max-width: 52em;
+  margin: 0 0 clamp(24px, 3.2vw, 50px);
+  font-size: clamp(18px, 1.65vw, 27px);
+  letter-spacing: -0.026em;
+  line-height: 1.2;
+}
+.big-copy .lead {
+  margin-bottom: clamp(56px, 8vw, 130px);
+  font-size: clamp(27px, 2.5vw, 41px);
+  letter-spacing: -0.05em;
+  line-height: 0.98;
+}
+.big-copy .quote-sign { color: var(--muted); }
+
+/* Виставки */
+.shows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.show {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.7fr) minmax(0, 2fr) minmax(0, 1.4fr);
+  gap: clamp(16px, 3vw, 48px);
+  padding: clamp(18px, 2.4vw, 34px) 0;
+  border-bottom: 1px solid var(--ink);
+  align-items: baseline;
+}
+.show-date { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.show-title {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 54px);
+  font-weight: 400; letter-spacing: -0.045em; line-height: 0.98;
+}
+.show-type { margin: 10px 0 0; font-size: 13px; }
+.show-place { font-size: 13px; line-height: 1.4; }
+.show-place p { margin: 0; }
+
+/* ---------- Контакти ---------- */
+
+.contact {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  min-height: 100vh;
+  padding: calc(var(--header-h) + 30px) var(--gutter) clamp(28px, 5vw, 72px);
+}
+.contact-note { margin: 0 0 clamp(20px, 3vw, 40px); font-size: 12px; color: var(--muted); }
+.contact-list { list-style: none; margin: 0; padding: 0; }
+.contact-list a {
+  display: inline-block;
+  font-size: clamp(42px, 8.3vw, 148px);
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+  transition: opacity 180ms ease, transform 320ms var(--ease);
+}
+.contact-list a:hover, .contact-list a:focus-visible { opacity: 0.45; transform: translateX(0.02em); }
+
+.toast {
+  position: fixed; top: 20px; left: 50%; z-index: 1000;
+  padding: 0.6em 0.9em; background: #d0d0d0;
+  font-size: var(--menu-size); white-space: nowrap;
+  opacity: 0; visibility: hidden; transform: translate(-50%, -8px);
+  transition: opacity 180ms ease, transform 240ms var(--ease), visibility 0s linear 240ms;
+}
+.toast.is-visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 900px) {
+  :root { --header-h: 62px; --gutter: 16px; --menu-size: 16px; }
+
+  .page-works { overflow: auto; }
+  .works { height: auto; }
+  .works-track { display: block; height: auto; overflow: visible; scroll-snap-type: none; }
+  .work {
+    display: block; height: auto;
+    padding: 22px var(--gutter) 64px;
+    border-bottom: 1px solid var(--line);
+  }
+  .work:last-child { border-bottom: 0; }
+  .work-visual { display: block; height: auto; }
+  .work-zoom, .work-zoom img { width: 100%; max-width: none; max-height: none; }
+  .work-copy { max-width: 660px; padding-top: 24px; }
+  .work-copy h1, .work-copy h2 { font-size: clamp(32px, 9vw, 64px); }
+  .works-controls { display: none; }
+
+  .two-col { grid-template-columns: 1fr; gap: 48px; }
+  .kicker { position: static; }
+  .big-copy p { font-size: clamp(18px, 3.6vw, 24px); }
+  .big-copy .lead { margin-bottom: 56px; font-size: clamp(27px, 5.4vw, 36px); }
+
+  .show { grid-template-columns: 1fr; gap: 10px; }
+}
+
+@media (max-width: 560px) {
+  :root { --header-h: 56px; --menu-size: 14.5px; }
+  .site-header { padding: 0 12px; }
+  .menu { padding: 0 10px; }
+  .menu nav { gap: 9px; margin-right: 10px; }
+  .menu-open .menu { max-width: calc(100vw - 24px); }
+  .menu-open .brand { opacity: 0; pointer-events: none; }
+  .brand { transition: opacity 200ms ease; }
+  .contact-list a { font-size: clamp(40px, 15vw, 80px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

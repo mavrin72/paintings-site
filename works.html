@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Роботи — Віталій Свищ</title>
+  <meta name="description" content="Віталій Свищ — сучасний український художник зі Львова. Живопис, рельєфні роботи, виставки.">
+  <meta property="og:title" content="Роботи — Віталій Свищ">
+  <meta property="og:description" content="Віталій Свищ — сучасний український художник зі Львова.">
+  <meta property="og:image" content="assets/works/black-hole-hand.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body class="page-works" data-page="works">
+  <a class="skip-link" href="#main">Перейти до змісту</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-brand>vitaly svishch</a>
+    <div class="menu">
+      <nav id="nav" aria-label="Головне меню">
+        <a href="works.html" data-page="works">Роботи</a>
+        <a href="exhibitions.html" data-page="exhibitions">Виставки</a>
+        <a href="about.html" data-page="about">Про</a>
+        <a href="contact.html" data-page="contact">Контакти</a>
+      </nav>
+      <button class="menu-toggle" type="button" aria-controls="nav" aria-expanded="false"><span>МЕНЮ</span><span aria-hidden="true">©</span></button>
+    </div>
+  </header>
+
+  <main class="works" id="main">
+    <section class="works-track" id="works-track" aria-label="Роботи"></section>
+    <div class="works-controls">
+      <button type="button" id="works-prev" aria-label="Попередня робота">←</button>
+      <output id="works-counter" aria-live="polite">01 / 01</output>
+      <button type="button" id="works-next" aria-label="Наступна робота">→</button>
+    </div>
+  </main>
+  <dialog class="lightbox" id="lightbox" aria-label="Перегляд роботи">
+    <button class="lightbox-close" id="lightbox-close" type="button">ЗАКРИТИ ✕</button>
+    <figure><img id="lightbox-img" alt=""><figcaption id="lightbox-cap"></figcaption></figure>
+  </dialog>
+</body>
+</html>
