@@ -18,6 +18,23 @@
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(pointer: fine)").matches;
 
+  /* ---------- Прокрутка без #якорів в адресі ----------
+     Посилання меню гортають сторінку, але не змінюють URL,
+     а оновлення сторінки завжди починає з першого екрана. */
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  scrollTo(0, 0);
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute("href").slice(1);
+    const target = id && id !== "top" ? document.getElementById(id) : null;
+    if (id && id !== "top" && !target) return;
+    e.preventDefault();
+    if (target) target.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
+    else scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
   /* ---------- Мова ---------- */
   const LANGS = ["uk", "en"];
   const store = {
