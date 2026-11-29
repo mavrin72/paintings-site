@@ -29,7 +29,8 @@ const ACRYLIC_WOOD = { uk: "акрил, дерево", en: "acrylic on wood" };
 /* Серії робіт. Кожна серія має свої кольори: сторінка «перефарбовується»,
    коли гортаєш до неї.
    status: "available" | "sold" | ""
-   TODO: назви, розміри, роки, ціни — уточнити у Віталія (зараз робочі). */
+   Справжні назви з Instagram: «Горизонт подій», «Побачення», «Абсурд», «Останній день не Помпеї».
+   TODO: назви інших робіт, розміри, роки, ціни — уточнити у Віталія (зараз робочі). */
 window.SERIES = [
   {
     id: "blue",
@@ -42,10 +43,10 @@ window.SERIES = [
     theme: { bg: "#0c1c6b", fg: "#f1f4ff", accent: "#9db8ff" },
     stars: true,
     works: [
-      { image: "assets/works/black-hole-hand.jpg", title: { uk: "Чорна діра", en: "Black Hole" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available",
+      { image: "assets/works/black-hole-hand.jpg", title: { uk: "Горизонт подій", en: "Event Horizon" }, medium: ACRYLIC_CANVAS, size: { uk: "50 × 50 см", en: "50 × 50 cm" }, year: "2026", price: "", status: "available",
         text: { uk: "Спроба зафіксувати чорну діру на полотні: прозора тканина і рука, що тягнеться до порожнечі.",
                 en: "An attempt to capture a black hole on canvas: sheer fabric and a hand reaching into the void." } },
-      { image: "assets/works/skeleton-rose.jpg", title: { uk: "Троянда", en: "Rose" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available", text: "" },
+      { image: "assets/works/skeleton-rose.jpg", title: { uk: "Побачення", en: "The Date" }, medium: ACRYLIC_CANVAS, size: { uk: "90 × 55 см", en: "90 × 55 cm" }, year: "2026", price: "", status: "available", text: "" },
       { image: "assets/works/ghost-back.jpg", title: { uk: "Під покровом", en: "Under the Veil" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available", text: "" },
       { image: "assets/works/ghost-standing.jpg", title: { uk: "Постать", en: "Figure" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available", text: "" },
       { image: "assets/works/ghost-kneeling.jpg", title: { uk: "Молитва", en: "Prayer" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available", text: "" },
@@ -95,8 +96,12 @@ window.SERIES = [
     theme: { bg: "#f1ece3", fg: "#1a1410", accent: "#d8452b" },
     works: [
       { image: "assets/works/pastel-figure.jpg", title: { uk: "А що, якщо?", en: "What If?" }, medium: ACRYLIC_CANVAS, size: "", year: "2026", price: "", status: "available", text: "" },
-      { image: "assets/works/red-sky.jpg", title: { uk: "Вибух", en: "Burst" }, medium: ACRYLIC_CANVAS, size: "", year: "", price: "", status: "available", text: "" },
-      { image: "assets/works/yellow-dots.jpg", title: { uk: "Жовтий шум", en: "Yellow Noise" }, medium: ACRYLIC_CANVAS, size: "", year: "", price: "", status: "available", text: "" },
+      { image: "assets/works/red-sky.jpg", title: { uk: "Абсурд", en: "Absurdity" }, medium: ACRYLIC_CANVAS, size: "", year: "", price: "", status: "available",
+        text: { uk: "Тривожна суперечність людського існування під час криз: хаос спалахує яскравими вибухами, а життя триває у сюрреалістичній буденності.",
+                en: "The unsettling contradiction of human existence during crises: chaos unfolds in vivid bursts, yet life persists in surreal normality." } },
+      { image: "assets/works/yellow-dots.jpg", title: { uk: "Останній день не Помпеї", en: "The Last Day Not Pompeii" }, medium: ACRYLIC_CANVAS, size: { uk: "110 × 75 см", en: "110 × 75 cm" }, year: "2020", price: "", status: "available",
+        text: { uk: "Написана у 2020 році після вивчення історії Першої, Другої світових і Холодної воєн. Про відлуння конфліктів.",
+                en: "Painted in 2020 after studying the history of the First, Second and Cold Wars. It reflects the echoes of conflict." } },
       { image: "assets/works/black-stream.jpg", title: { uk: "Потік", en: "Stream" }, medium: ACRYLIC_CANVAS, size: "", year: "", price: "", status: "available", text: "" },
     ],
   },
