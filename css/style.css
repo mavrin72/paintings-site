@@ -158,19 +158,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero-title .line { display: block; overflow: hidden; padding: 0.14em 0 0.04em; margin-top: -0.14em; }
 .hero-title .line > span { display: inline-block; transform: translateY(105%); transition: transform 1.3s var(--ease); }
 .hero-title .line:nth-child(2) > span { transition-delay: 0.12s; color: var(--accent); }
-.hero-scroll {
-  position: absolute; z-index: 3; left: var(--gutter); bottom: 22px;
-  display: inline-flex; gap: 10px; align-items: center;
-  font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
-  opacity: 0; transition: opacity 1s 1.6s;
-}
-.hero-scroll i { font-style: normal; display: inline-block; animation: bob 1.8s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(5px); } }
 
 .is-loaded .hero-title .line > span { transform: none; }
 .is-loaded .hero-meta { opacity: 1; transform: none; }
-.is-loaded .hero-scroll { opacity: 0.85; }
-
+.is-loaded 
 /* ---------- 2. Біжучий рядок ---------- */
 .marquee {
   position: relative; z-index: 5;

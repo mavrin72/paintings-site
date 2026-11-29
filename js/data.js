@@ -152,7 +152,7 @@ window.ABOUT = {
 window.UI = {
   uk: {
     logo: "ВС", skip: "Перейти до робіт", nav_works: "Роботи", nav_shows: "Виставки", nav_about: "Про", nav_contact: "Контакти",
-    menu: "Меню", close: "Закрити", scroll: "Гортайте", works: "Роботи", shows: "Виставки",
+    menu: "Меню", close: "Закрити", works: "Роботи", shows: "Виставки",
     shows_title: "Де бачити<br>роботи наживо", about: "Про художника", contact: "Контакти",
     contact_1: "Напишіть", contact_2: "мені",
     contact_note: "Придбати роботу, замовити картину, запросити на виставку чи до співпраці.",
@@ -165,7 +165,7 @@ window.UI = {
   },
   en: {
     logo: "VS", skip: "Skip to works", nav_works: "Works", nav_shows: "Exhibitions", nav_about: "About", nav_contact: "Contact",
-    menu: "Menu", close: "Close", scroll: "Scroll", works: "Works", shows: "Exhibitions",
+    menu: "Menu", close: "Close", works: "Works", shows: "Exhibitions",
     shows_title: "Where to see<br>the work in person", about: "About the artist", contact: "Contact",
     contact_1: "Get in", contact_2: "touch",
     contact_note: "Buy a work, commission a painting, invite to an exhibition or a collaboration.",
